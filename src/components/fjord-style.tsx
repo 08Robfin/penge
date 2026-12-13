@@ -41,7 +41,7 @@ function Motif({index:i}:{index:number}){
  <path fill="var(--mid)" d="M0 312Q436 206 800 298V350H0Z"/>
  {Array.from({length:34},(_,j)=><path key={j} transform={"translate("+(j<15?250+16*j:617+12*(j-15))+" "+(302-32*Math.sin(j/3))+") scale("+(.42+j%5*.15)+")"} fill="var(--deep)" d="M0-108L-20-57H-11L-30-24H-17L-38 6H38L17-24H30L11-57H20Z"/>)}
  <path fill="var(--deep)" d="M0 218Q395 356 810 273V350H0Z"/></>:i===2?<><path fill="var(--accent)" d="M0 196H800V350H0Z"/>
- <g className="fj-water">{Array.from({length:48},(_,j)=><path key={j} d={"M"+(345+j*83%420)+" "+(199+j*31%137)+"h"+(12+j%7*6)} stroke="white" strokeWidth="2" opacity={j%5===0?.55:.2}/>)}</g>
+ <g className="fj-water">{Array.from({length:48},(_,j)=><path key={j} d={"M"+(345+j*83%420)+" "+(199+j*31%137)+"h"+(12+j%7*6)} stroke="white" strokeWidth="2" opacity={j % 5 === 0 ? 0.55 : 0.2}/>)}</g>
  <path fill="var(--deep)" d="M330 350L428 281 525 269 581 234 670 228 756 178 800 182V350Z"/>
  <path fill="#fff8e4" d="M601 226L611 105H644L655 226Z"/><path fill="#bf5943" d="M609 132H646L649 161H606ZM603 190H652L655 221H601Z"/>
  <path fill="var(--deep)" d="M605 110V78L627 60 650 78V110ZM622 206h12v20h-12ZM599 106H656V113H599Z"/>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="title">
+  <title id="title">Penge</title>
+  <g transform="rotate(10 60 60)">
+    <rect x="12" y="29" width="94" height="76" rx="17" fill="#174d40"/>
+    <g transform="rotate(-23 57 39)">
+      <rect x="22" y="16" width="70" height="43" rx="7" fill="#86ce96"/>
+      <rect x="29" y="23" width="56" height="29" rx="4" fill="#e0f6cf"/>
+      <circle cx="57" cy="37" r="10" fill="#62b884"/>
+    </g>
+    <rect x="12" y="38" width="94" height="60" rx="15" fill="#3ab384"/>
+    <path d="M28 50h39" stroke="#a9efd0" stroke-width="6" stroke-linecap="round"/>
+    <path d="M83 55h21a6 6 0 0 1 6 6v15a6 6 0 0 1-6 6H83a13.5 13.5 0 0 1 0-27Z" fill="#174d40"/>
+    <circle cx="84" cy="68.5" r="6" fill="#ffcf68"/>
+  </g>
+</svg>

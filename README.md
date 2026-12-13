@@ -1,7 +1,7 @@
 <div align="center">
-  <img src="public/app-icons/penge-192-v2.png" width="88" height="88" alt="Penge logo" />
+  <img src="assets/penge.svg" width="104" height="104" alt="Green wallet with a banknote" />
 
-  <h1>Penge<span>.</span></h1>
+  <h1>Penge.</h1>
 
   <p><strong>Plan your budget from payday to payday.</strong></p>
   <p>Version 1.1.0 · 13 December 2026 · MIT</p>
