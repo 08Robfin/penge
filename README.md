@@ -8,8 +8,9 @@
 
 Penge is an open-source budgeting app. Enter your take-home pay and next payday, then add the bills, subscriptions and savings transfers that come out of that paycheck. Penge shows you what’s left for everyday spending.
 
-<a href="https://penge.robfin.no/"><img src="docs/screenshots/overview.png" width="1080" alt="Open Penge — example budget showing the amount left to spend and upcoming payments" /></a>
-<p align="center"><sub>Demo account and invented amounts. Every new installation starts with its own empty database.</sub></p>
+<p align="center">
+  <a href="https://penge.robfin.no/"><img src="public/mail/penge-introduksjon.png" width="1080" alt="Open Penge — 32 500 kr in take-home pay leaves 15 600 kr after bills and savings." /></a>
+</p>
 
 <div align="center">
   <p>Version 1.1.0 · 13 December 2026 · MIT · <a href="docs/RELEASE-1.1.md">What's new in 1.1</a></p>
@@ -35,6 +36,9 @@ Say you get paid on the 15th and rent is due on the 1st. Penge puts that rent in
 
 Set up your bills, subscriptions, loan payments and savings transfers once, then mark them as paid as you go. You enter the figures yourself. There’s no need to record every individual transaction.
 
+<a href="https://penge.robfin.no/"><img src="docs/screenshots/overview.png" width="1080" alt="Open Penge — example budget showing the amount left to spend and upcoming payments" /></a>
+<p align="center"><sub>Demo account and invented amounts. Every new installation starts with its own empty database.</sub></p>
+
 **[Open Penge in your browser](https://penge.robfin.no/)** or add it to your phone’s Home Screen. You don’t need to install anything or connect a bank account.
 
 ## What you can do
@@ -44,6 +48,12 @@ Set up your bills, subscriptions, loan payments and savings transfers once, then
 | 💸 **Plan each paycheck**<br />Budget from one payday to the next. Carry money forward only when you choose to. | ✅ **Keep track of payments**<br />Mark individual payments as paid. Pay ahead and choose which paycheck funds them. |
 | 🔁 **Manage recurring costs**<br />Bills, subscriptions and minimum loan payments, with dated changes when amounts go up or down. | 🌱 **Make room for savings**<br />Savings accounts, recurring transfers, balance adjustments and purchase plans. |
 | 🔒 **Keep budgets separate**<br />Administrator invitations or optional email-verified signup. Each account has its own budget. | ✉️ **Stay in touch**<br />Branded invitations and password recovery, plus Markdown newsletters with preview and unsubscribe. |
+
+### Make Penge your own
+
+<p align="center">
+  <a href="https://penge.robfin.no/"><img src="public/mail/penge-utseende.png" width="1080" alt="Open Penge — choose from six accent colors and four landscapes, Fjord, Nordlys, Kyst and Åser." /></a>
+</p>
 
 <table>
 <tr><td width="32%"><img src="docs/screenshots/mobile.png" alt="Dark mode with bottom navigation on a phone" width="290" /></td>
