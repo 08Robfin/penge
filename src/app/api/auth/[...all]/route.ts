@@ -22,7 +22,7 @@ export async function POST(req:Request){
  if(endpoint==="request-password-reset"&&!mailConfigured())return Response.json({error:"Passordgjenoppretting er ikke konfigurert. Kontakt tjenesteeieren."},{status:503});
  if(new URL(req.url).pathname.endsWith("/delete-user")&&(req.headers.get("x-confirm-delete")!=="DELETE"||typeof data.password!=="string"||!data.password))return Response.json({error:"Bekreft kontosletting"},{status:400});
  if(new URL(req.url).pathname.endsWith("/delete-user")){const s=await auth.api.getSession({headers:req.headers});if(s&&await isAdmin(s.user.id))return Response.json({error:"Administratorkontoen er beskyttet mot sletting her"},{status:409});}
- if(new URL(req.url).pathname.endsWith("/sign-up/email"))return await registerWithInvitation(req.headers.get("x-penge-invite")??"",data.email,()=>auth.handler(req));
+ if(new URL(req.url).pathname.endsWith("/sign-up/email"))return await registerWithInvitation(req.headers.get("x-penge-invite")??"",data.email,()=>auth.handler(req),req.headers.get("x-penge-newsletter")==="yes");
  return await auth.handler(req);
  }catch(e){return errorResponse(e);}
 }

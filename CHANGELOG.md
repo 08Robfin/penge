@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0 — 2026-12-13
+
+- Redesigned pay-period dashboard, mobile navigation, themes and illustrated onboarding.
+- Combined savings and purchase planning, manual loan schedules and job tracking.
+- Added feedback inbox, profile pictures, media library and shared invitation editor.
+- Added optional email-confirmed registration and referrals, versioned terms and explicit newsletter opt-in.
+- Migrations 007–010 and persistent media storage require [upgrade review](docs/UPGRADING.md). See [screenshots and release notes](docs/RELEASE-1.1.md).
+
 ## 1.0.0 — 2026-10-28
 - Apply the MIT license selected by the owner.
 - Separate restricted application/worker database credentials from administrative migrations.

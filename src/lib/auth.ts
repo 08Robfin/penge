@@ -1,3 +1,4 @@
+import {removeProfilePhoto} from "./profile-photos";
 import { betterAuth } from "better-auth";
 import { createAuthMiddleware, APIError, getSessionFromCtx } from "better-auth/api";
 import { hash, verify } from "@node-rs/argon2";
@@ -28,7 +29,7 @@ export const auth=betterAuth({
  await sendAccountMail(user.email,{subject:"Tilbakestill passordet i Penge",title:"Velg et nytt passord.",body:"Vi har mottatt en forespørsel om å tilbakestille passordet ditt. Lenken gjelder i én time.\n\nHvis du ikke ba om dette, kan du se bort fra e-posten. Passordet ditt er ikke endret.",buttonLabel:"Velg nytt passord",buttonUrl:url},user.id);
  },
  },
- user:{deleteUser:{enabled:true},changeEmail:{enabled:true,updateEmailWithoutVerification:false}},
+ user:{deleteUser:{enabled:true,afterDelete:async(user)=>{await removeProfilePhoto(user.id);}},changeEmail:{enabled:true,updateEmailWithoutVerification:false}},
  emailVerification:{sendVerificationEmail:async({user,url})=>{
  if(!mailConfigured())throw new Error("E-post er ikke konfigurert");
  await sendAccountMail(user.email,{subject:"Bekreft e-postadressen i Penge",title:"Bekreft den nye e-postadressen.",body:"Du har bedt om å bruke denne e-postadressen i Penge. Trykk på knappen for å bekrefte endringen.\n\nHvis du ikke ba om dette, kan du se bort fra e-posten.",buttonLabel:"Bekreft e-postadresse",buttonUrl:url},user.id);
@@ -44,6 +45,7 @@ export const auth=betterAuth({
  if(!encoded?.rowCount||typeof ctx.body?.currentPassword!=="string"||!(await verify(encoded.rows[0].password,ctx.body.currentPassword)))throw new APIError("UNAUTHORIZED",{message:"Bekreft med riktig passord"});
  }
  if(ctx.path==="/sign-up/email"){
+ if(ctx.headers?.get("x-penge-terms")!=="2026-12-13-v1")throw new APIError("BAD_REQUEST",{message:"Godta vilkårene før du oppretter konto."});
  const token=ctx.headers?.get("x-penge-invite")??"";
  const digest=createHash("sha256").update(token).digest("hex");
  const invite=await db.query("SELECT id FROM invitation WHERE token_hash=$1 AND lower(email)=lower($2) AND expires_at>now() AND used_at IS NULL",[digest,ctx.body?.email??""]);

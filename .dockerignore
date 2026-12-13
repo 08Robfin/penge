@@ -15,3 +15,7 @@ deploy/private
 *.db
 *.pem
 *.key
+
+/mail-images
+/profile-photos
+._*

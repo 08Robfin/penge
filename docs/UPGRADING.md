@@ -1,5 +1,15 @@
 # Upgrades and rollback
 
+## From 1.0 to 1.1
+
+1. Back up the database and any existing media before upgrading. Check the Compose project name so the database volume stays attached.
+2. Review migrations 007–010 for job applications, invitation templates, feedback and signup preferences. Migration 010 disables prior newsletter flags and retains the former value for review. Users must opt in again.
+3. Configure the new media volume, provider contact and local legal pages. Leave public registration off during setup. The bundled terms version is recorded on new registrations. Keep the client, server checks and stored version in sync when revising the policy.
+4. Test registration with a mail sink, existing login, consent, media uploads and account isolation on a disposable instance first. The /beta route shares the main database.
+5. For rollback restore the matching pre-upgrade database and application versions together in isolation first. Avoid running old subscription logic against the new database constraint.
+
+## Deployment checklist
+
 1. Confirm instance directory, project, services, persistent volume and current health.
 2. Check disk/memory; create an encrypted backup and verify a restore separately.
 3. Record source commit and tag current app/worker images with unique rollback tags.

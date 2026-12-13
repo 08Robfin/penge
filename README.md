@@ -3,11 +3,9 @@
 
   <h1>Penge<span>.</span></h1>
 
-> This GitHub repository is no longer being updated. Penge is still actively developed and maintained at [penge.robfin.no](https://penge.robfin.no).
-
-  <p><strong>A calmer plan for every paycheck.</strong></p>
-  <p>Version 1.0 · Released 28 October 2026 · MIT</p>
-  <p>Know what your income needs to cover — and what you have left.</p>
+  <p><strong>Plan your budget from payday to payday.</strong></p>
+  <p>Version 1.1.0 · 13 December 2026 · MIT</p>
+  <p><a href="docs/RELEASE-1.1.md">What's new in 1.1</a> · <a href="https://penge.robfin.no">Hosted Penge</a></p>
 
   <p>
     <a href="https://github.com/08Robfin/penge/actions/workflows/ci.yml"><img src="https://github.com/08Robfin/penge/actions/workflows/ci.yml/badge.svg" alt="Automated checks" /></a>
@@ -44,18 +42,25 @@ You enter the figures yourself. There is no bank connection and no need to recor
 | --- | --- |
 | 💸 **Plan each paycheck**<br />Budget from one payday to the next. Carry money forward only when you choose to. | ✅ **Keep track of payments**<br />Mark individual payments as paid. Pay ahead and choose which paycheck funds them. |
 | 🔁 **Manage recurring costs**<br />Bills, subscriptions and minimum loan payments, with dated changes when amounts go up or down. | 🌱 **Make room for savings**<br />Savings accounts, recurring transfers, balance adjustments and purchase plans. |
-| 🔒 **Keep budgets separate**<br />Invite-only accounts, private financial APIs and administrator tools for invitations and access. | ✉️ **Stay in touch**<br />Branded invitations and password recovery, plus Markdown newsletters with preview and unsubscribe. |
+| 🔒 **Keep budgets separate**<br />Administrator invitations or optional email-verified signup. Each account has its own budget. | ✉️ **Stay in touch**<br />Branded invitations and password recovery, plus Markdown newsletters with preview and unsubscribe. |
 
-Also included: light and dark themes, a mobile layout, Home Screen installation, JSON export/import and CSV mapping.
+<table>
+<tr><td width="32%"><img src="docs/screenshots/mobile.png" alt="Dark mode with bottom navigation on a phone" width="290" /></td>
+<td width="68%">
+<h3>Choose your view</h3>
+<p>Follow a savings goal, plan a purchase or review a loan. Track job applications separately. Send suggestions and bug reports straight to the administrator.</p>
+<img src="docs/screenshots/appearance.png" alt="Appearance settings with four landscape illustrations and six accent colors" />
+<p>Change the accent and landscape, turn off illustrations or follow the system theme. Install Penge on your Home Screen and use the bottom navigation on a phone.</p>
+</td></tr></table>
 
 **Current scope:** Norwegian Bokmål interface and NOK. Balances are user-maintained estimates. Penge does not provide bank synchronization, automatic transaction imports, interest/amortization calculations, multi-currency accounting or full offline editing.
 
 ## One step at a time
 
-New accounts begin with a focused walkthrough: set your income, add your commitments, then review your budget before saving.
+Choose how your dashboard looks, enter your take-home pay and payday, then review your commitments before saving.
 
 <p align="center">
-  <img src="docs/screenshots/onboarding.png" width="900" alt="Full-screen first-time setup asking for a synthetic income amount" />
+  <img src="docs/screenshots/onboarding.png" width="900" alt="First-run theme and landscape selection" />
 </p>
 
 ## Quick start
@@ -110,6 +115,10 @@ Refresh Penge. **Administrasjon** now lets you invite people and manage access.
 
 > The source contains no existing users or budgets, and a fresh installation never connects to the developer's running instance.
 
+## Optional public signup
+
+Keep the default invitation-only setting while you create the first administrator. Configure email and set `SERVICE_CONTACT` to a public support address. After reviewing the local notices and testing delivery, set `PUBLIC_REGISTRATION=true` in your private environment and recreate the app. This enables both self-service signup and friend invitations. Newsletters remain opt-in.
+
 ## Email that belongs to your instance
 
 Set **`RESEND_API_KEY` or `SMTP_URL`**, plus a verified **`MAIL_FROM`**, in your private configuration. Keep the mail worker running.
@@ -128,15 +137,11 @@ Penge stores financial data in your own PostgreSQL database. Public APIs scope f
 
 Infrastructure administrators still have technical access to the database. Penge is a hobby project, not a bank or professional financial service. It has had limited internal and automated testing, not a professional security audit or independent penetration test. There is no guarantee that it is secure, correct or suitable for your data; use it at your own risk. See [testing and limitations](docs/SECURITY-AUDIT.md).
 
-Before inviting real users, configure HTTPS, a suitable privacy notice and encrypted backups with an off-server recovery copy. Newsletter membership currently defaults on; review the consent requirements for your use case.
+Before inviting real users, configure HTTPS, replace the sample [privacy](src/app/privacy/page.tsx) and [terms](src/app/terms/page.tsx) pages with accurate local notices, and test encrypted backups of both PostgreSQL and the media volume. Keep a recovery copy off the host.
 
-## Version 1.0
+## Version 1.1
 
-This repository contains the **1.0 source snapshot** released on 28 October 2026. Changes to the live version at [penge.robfin.no](https://penge.robfin.no) are no longer published here.
-
-GitHub does not deploy to the server and holds no production credentials. Scheduled dependency-update pull requests are disabled. Anyone may use or modify this version under MIT.
-
-For a deliberate future upgrade, see the [upgrade and rollback guide](docs/UPGRADING.md). **Never run `docker compose down -v` on an installation whose data you want to keep.**
+GitHub contains reviewed release snapshots. The hosted service can change independently. A push does not deploy anything. Read the [release notes](docs/RELEASE-1.1.md) and [upgrade guide](docs/UPGRADING.md) before moving from 1.0.
 
 ## Find your way
 

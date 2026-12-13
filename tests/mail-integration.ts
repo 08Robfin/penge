@@ -3,7 +3,7 @@ assertTestEnvironment();
 import {test} from "node:test";import assert from "node:assert/strict";import {randomBytes,randomUUID,createHash} from "node:crypto";import {db} from "../src/lib/db";import {processMail,enqueueMail,openMail} from "../src/lib/mail-queue";import {ensureDefaultSubscriptions} from "../src/lib/mail-preferences";import {MailDeliveryError} from "../src/lib/mail-transport";
 const base=process.env.BETTER_AUTH_URL!;type Client={cookie:string;id:string;email:string};
 async function req(path:string,data?:unknown,c?:Client){const r=await fetch(base+path,{method:data?"POST":"GET",headers:{origin:base,...(data?{"content-type":"application/json"}:{}),...(c?{cookie:c.cookie}:{})},body:data?JSON.stringify(data):undefined});return {r,j:await r.json()};}
-async function fixture(admin=false){const email="mail-test-"+randomBytes(5).toString("hex")+"@example.test",token=randomBytes(32).toString("hex");await db.query("INSERT INTO invitation(id,email,token_hash,expires_at) VALUES($1,$2,$3,now()+interval '1 hour')",[randomUUID(),email,createHash("sha256").update(token).digest("hex")]);const r=await fetch(base+"/api/auth/sign-up/email",{method:"POST",headers:{origin:base,"content-type":"application/json","x-penge-invite":token},body:JSON.stringify({name:"Mail test",email,password:"test-only-mail-password-!42"})});assert.equal(r.status,200);const j=await r.json();if(admin)await db.query("INSERT INTO app_admin(user_id) VALUES($1)",[j.user.id]);return {id:j.user.id,email,cookie:r.headers.getSetCookie().map(c=>c.split(";")[0]).join("; ")};}
+async function fixture(admin=false){const email="mail-test-"+randomBytes(5).toString("hex")+"@example.test",token=randomBytes(32).toString("hex");await db.query("INSERT INTO invitation(id,email,token_hash,expires_at) VALUES($1,$2,$3,now()+interval '1 hour')",[randomUUID(),email,createHash("sha256").update(token).digest("hex")]);const r=await fetch(base+"/api/auth/sign-up/email",{method:"POST",headers:{origin:base,"content-type":"application/json","x-penge-terms":"2026-12-13-v1","x-penge-invite":token},body:JSON.stringify({name:"Mail test",email,password:"test-only-mail-password-!42"})});assert.equal(r.status,200);const j=await r.json();if(admin)await db.query("INSERT INTO app_admin(user_id) VALUES($1)",[j.user.id]);return {id:j.user.id,email,cookie:r.headers.getSetCookie().map(c=>c.split(";")[0]).join("; ")};}
 await db.query('DELETE FROM "user" WHERE email LIKE \'mail-test-%@example.test\'');await db.query('DELETE FROM "rateLimit"');await db.query("DELETE FROM request_limit");await db.query("DELETE FROM email_outbox");
 await test("mail authorization, opt-in, campaign queue and unsubscribe",async t=>{
  const admin=await fixture(true),user=await fixture(),off=await fixture();
@@ -13,24 +13,24 @@ await test("mail authorization, opt-in, campaign queue and unsubscribe",async t=
  assert.equal((await req("/api/admin/mail")).r.status,401);assert.equal((await req("/api/admin/mail",undefined,user)).r.status,403);
  const r=await fetch(base+"/api/admin/mail",{method:"POST",headers:{origin:"https://evil.example","content-type":"application/json",cookie:admin.cookie},body:JSON.stringify({action:"save",...content})});assert.equal(r.status,403);
  });
- await t.test("newsletter defaults on, stored off preferences survive defaults, and preferences are owned",async()=>{
- assert.equal((await req("/api/email-preferences",undefined,user)).j.enabled,true);
+ await t.test("newsletter defaults off, stored off preferences survive defaults, and preferences are owned",async()=>{
+ assert.equal((await req("/api/email-preferences",undefined,user)).j.enabled,false);
  await ensureDefaultSubscriptions();assert.equal((await req("/api/email-preferences",undefined,off)).j.enabled,false);
  assert.equal((await req("/api/email-preferences",{enabled:true},user)).r.status,200);
  assert.equal((await req("/api/email-preferences",undefined,off)).j.enabled,false);
  assert.equal((await req("/api/email-preferences",{enabled:true,userId:off.id},user)).r.status,400);
  });
- await t.test("admin lists membership, can toggle anyone including self, and ordinary users cannot",async()=>{
+ await t.test("admin lists membership, cannot opt others in, and ordinary users cannot",async()=>{
  let listing=await req("/api/admin",undefined,admin);assert.equal(listing.j.users.find((u:any)=>u.id===off.id).newsletter_enabled,false);
  assert.equal((await req("/api/admin",{action:"newsletter",userId:off.id,enabled:true},user)).r.status,403);
  assert.equal((await req("/api/admin",{action:"newsletter",userId:"missing",enabled:true},admin)).r.status,404);
- assert.equal((await req("/api/admin",{action:"newsletter",userId:off.id,enabled:true},admin)).r.status,200);
- assert.equal((await req("/api/email-preferences",undefined,off)).j.enabled,true);
+ assert.equal((await req("/api/admin",{action:"newsletter",userId:off.id,enabled:true},admin)).r.status,403);
+ assert.equal((await req("/api/email-preferences",undefined,off)).j.enabled,false);
  assert.equal((await req("/api/admin",{action:"newsletter",userId:off.id,enabled:false},admin)).r.status,200);
- assert.equal((await req("/api/admin",{action:"newsletter",userId:admin.id,enabled:true},admin)).r.status,200);
+ assert.equal((await req("/api/email-preferences",{enabled:true},admin)).r.status,200);
  listing=await req("/api/admin",undefined,admin);assert.equal(listing.j.users.find((u:any)=>u.id===admin.id).newsletter_enabled,true);
  assert.equal((await req("/api/admin",{action:"newsletter",userId:admin.id,enabled:false},admin)).r.status,200);
- assert.equal((await db.query("SELECT 1 FROM admin_event WHERE actor_id=$1 AND action='newsletter_on' AND target=$1",[admin.id])).rowCount,1);
+ assert.equal((await db.query("SELECT 1 FROM admin_event WHERE actor_id=$1 AND action='newsletter_on' AND target=$1",[admin.id])).rowCount,0);
  });
  await t.test("invitation and encrypted mail are committed together; revoked invites are not sent",async()=>{
  invitation=(await req("/api/admin",{action:"invite",email:"invited-mail@example.test"},admin)).j;assert.equal(invitation.delivery,"queued");let row=(await db.query("SELECT * FROM email_outbox WHERE invitation_id=$1",[invitation.id])).rows[0];const mail=openMail(row.payload);assert(mail.text.includes(invitation.url));assert.equal(mail.to,"invited-mail@example.test");assert(!row.payload.includes("invite="));

@@ -15,7 +15,7 @@ async function req(path:string,data?:unknown,client?:Client,origin=base,headers:
 async function signup(email:string,name:string){
  const token=randomBytes(32).toString("hex");
  await db.query("INSERT INTO invitation(id,email,token_hash,expires_at) VALUES($1,$2,$3,now()+interval '1 hour')",[randomUUID(),email,createHash("sha256").update(token).digest("hex")]);
- const {r,body}=await req("/api/auth/sign-up/email",{email,name,password:"test-only-password-!42"},undefined,base,{"x-penge-invite":token});
+ const {r,body}=await req("/api/auth/sign-up/email",{email,name,password:"test-only-password-!42"},undefined,base,{"x-penge-terms":"2026-12-13-v1","x-penge-invite":token});
  assert.equal(r.status,200,JSON.stringify(body));
  const cookie=r.headers.getSetCookie().map(c=>c.split(";")[0]).join("; ");
  assert.ok(cookie.includes("session_token"),"session cookie issued");

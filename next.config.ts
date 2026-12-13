@@ -8,5 +8,5 @@ const config: NextConfig = {
  {key:"Referrer-Policy",value:"no-referrer"},
  {key:"X-Frame-Options",value:"DENY"},
  {key:"Permissions-Policy",value:"camera=(), microphone=(), geolocation=()"}
- ]},...["/","/api/:path*","/privacy","/email/:path*"].map(source=>({source,headers:[{key:"Cache-Control",value:"private, no-store"}]}))];}
+ ]},...["/","/beta","/beta/:path*","/api/:path*","/privacy","/email/:path*"].map(source=>({source,headers:[{key:"Cache-Control",value:"private, no-store"}]})),{source:"/api/mail-images/:name",headers:[{key:"Cache-Control",value:"public, max-age=31536000, immutable"}]}];}
 }; export default config;

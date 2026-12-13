@@ -19,6 +19,10 @@ export const recordSchema = z.object({
  goalAmount:money.optional(),
  loanBalance:money.optional(),
  loanAsOf:date.optional(),
+ loanParentId:z.uuid().optional(),
+ loanPart:z.enum(["minimum","extra"]).optional(),
+ loanPaymentView:z.enum(["split","combined"]).optional(),
+ loanPlan:z.array(z.object({date,amount:money}).strict()).max(120).optional(),
  settledDate:date.optional(),
  direction:z.enum(["credit","debit"]).default("credit"),
  target:date.optional(),
@@ -39,6 +43,9 @@ export const recordSchema = z.object({
  if(v.kind==="loan"&&v.loanBalance!==undefined&&!v.loanAsOf)fail("Oppgi datoen restgjelden gjelder");
  if(v.kind==="plan"&&v.settledDate&&(v.settledDate<v.start||v.settledDate>(v.target??"")))fail("Avslutningsdato må være innen planperioden");
  if(v.settledDate&&v.settledDate.slice(0,7)!==v.settledMonth)fail("Avslutningsdato må være i valgt avslutningsmåned");
+ if(v.loanPart&&!v.loanParentId)fail("Betalingsdel krever et lån");
+ if(v.loanParentId&&(v.kind!=="loan"||v.frequency!=="once"||v.loanPlan))fail("Ugyldig ekstra lånebetaling");
+ if(v.loanPlan){if(v.kind!=="loan"||v.loanParentId||v.frequency!=="monthly")fail("Manuell plan krever et månedlig lån");if(new Set(v.loanPlan.map(p=>p.date.slice(0,7))).size!==v.loanPlan.length)fail("Hver måned kan bare legges inn én gang");}
  if(v.kind==="plan"){
  if(!v.target||v.target<v.start)fail("Velg en måldato etter startdato");
  if(v.target&&((Number(v.target.slice(0,4))-Number(v.start.slice(0,4)))*12+Number(v.target.slice(5,7))-Number(v.start.slice(5,7)))>119)fail("Planer kan gå over maksimalt 120 måneder");
@@ -52,7 +59,7 @@ export const recordSchema = z.object({
  }
 });
 export type BudgetRecord = z.infer<typeof recordSchema>;
-export const occurrenceSchema=z.object({recordId:z.uuid(),date,status:z.enum(["planned","paid","skipped"]),actual:money.optional(),expected:money.optional(),paidDate:date.optional(),fundingPeriodStart:date.optional(),notes:z.string().max(1000).default("")}).strict().refine(o=>!o.fundingPeriodStart||o.status==="paid","Velg lønning bare for fullførte betalinger");
+export const occurrenceSchema=z.object({recordId:z.uuid(),date,status:z.enum(["planned","paid","skipped"]),actual:money.optional(),loanOriginalActual:money.optional(),expected:money.optional(),paidDate:date.optional(),fundingPeriodStart:date.optional(),notes:z.string().max(1000).default("")}).strict().refine(o=>!o.fundingPeriodStart||o.status==="paid","Velg lønning bare for fullførte betalinger");
 export type Occurrence=z.infer<typeof occurrenceSchema>;
 export const reconciliationSchema=z.object({month,amount:signedMoney,mode:z.enum(["carry","balance"]),reserved:money.default(0)}).strict();
 export type Reconciliation=z.infer<typeof reconciliationSchema>;

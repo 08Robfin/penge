@@ -16,6 +16,8 @@ Never commit .env, credentials, private recovery identities, database exports or
 | MAIL_FROM | Required for email; e.g. Penge <sender@example.org> |
 | SERVICE_PROVIDER_NAME / SERVICE_PROVIDER_URL | Runtime email operator credit; optional HTTPS URL |
 | NEXT_PUBLIC_SERVICE_PROVIDER_NAME / NEXT_PUBLIC_SERVICE_PROVIDER_URL | Public UI credit, applied at build time |
+| PUBLIC_REGISTRATION | Default false. Enable self-service registration and referrals only after setting up email and your local notices. |
+| SERVICE_CONTACT | Public support address shown on the terms and privacy pages. |
 | BACKUP_RECIPIENT | Public age recipient, never the private identity |
 | BACKUP_RETENTION_DAYS | Retention 1–365 days, default 30 |
 | BACKUP_TOOLS_IMAGE | Optional local image containing age |

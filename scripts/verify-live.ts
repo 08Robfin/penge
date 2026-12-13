@@ -10,7 +10,7 @@ let userId:string|undefined;
 try{
  await db.query("INSERT INTO invitation(id,email,token_hash,expires_at) VALUES($1,$2,$3,now()+interval '10 minutes')",[randomUUID(),email,createHash("sha256").update(token).digest("hex")]);
  const call=async(path:string,body?:unknown,cookie="",extra:Record<string,string>={})=>{const r=await fetch(base+path,{method:body?"POST":"GET",headers:{origin:base,...(body?{"content-type":"application/json"}:{}),...(cookie?{cookie}:{}),...extra},body:body?JSON.stringify(body):undefined});return {r,j:await r.json()};};
- const signup=await call("/api/auth/sign-up/email",{email,password,name:"Deployment check"},"",{"x-penge-invite":token});
+ const signup=await call("/api/auth/sign-up/email",{email,password,name:"Deployment check"},"",{"x-penge-terms":"2026-12-13-v1","x-penge-invite":token});
  if(signup.r.status!==200)throw Error("Registration failed: "+signup.r.status);
  userId=signup.j.user.id;
  const cookies=signup.r.headers.getSetCookie();if(!cookies.some(c=>/httponly/i.test(c)&&/samesite=lax/i.test(c)&&(!base.startsWith("https://")||/;\s*secure(?:;|$)/i.test(c))))throw Error("Secure cookie check failed");

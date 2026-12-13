@@ -31,3 +31,5 @@ Without email, administrators copy invitation links; password recovery/verified 
 App/worker filesystems are read-only, /tmp is temporary, app runs nonroot and capabilities are dropped. JSON logs rotate at 10 MB with three files. Migration/tools are one-shot administrative utilities running as node with read-only filesystems and dropped capabilities. App/worker use a separately provisioned restricted database role. The worker image contains compiled mail code and production dependencies only.
 
 Maintain Docker, OS and proxy security separately. This project cannot verify router port forwards, unrelated services, physical security or every deployment's privacy requirements.
+
+See [1.1 upgrades](UPGRADING.md) for media persistence, newsletter changes and signup defaults. The included privacy and terms pages are starting points. Customize them for your own operator, providers, retention and location before allowing other users.

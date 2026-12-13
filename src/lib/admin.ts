@@ -1,6 +1,7 @@
+import {invitationForUrl} from "./invitation-template";
 import {emailPreference} from "./mail-preferences";
 import {enqueueMail} from "./mail-queue";
-import {emailTemplate,invitationContent} from "./email-templates";
+import {emailTemplate} from "./email-templates";
 import {mailConfigured} from "./mail-transport";
 import { db } from "./db";
 import { HttpError } from "./store";
@@ -18,8 +19,8 @@ export const adminInput=z.discriminatedUnion("action",[
 export async function isAdmin(id:string){return !!(await db.query("SELECT 1 FROM app_admin WHERE user_id=$1",[id])).rowCount;}
 export async function adminSnapshot(){
  const [users,invitations]=await Promise.all([
- db.query('SELECT u.id,u.name,u.email,u."createdAt" AS created_at,(a.user_id IS NOT NULL) AS is_admin,(d.user_id IS NOT NULL) AS disabled,coalesce(s.enabled,true) AS newsletter_enabled FROM "user" u LEFT JOIN app_admin a ON a.user_id=u.id LEFT JOIN disabled_account d ON d.user_id=u.id LEFT JOIN email_subscription s ON s.user_id=u.id ORDER BY u."createdAt"'),
- db.query("SELECT i.id,i.email,i.expires_at,(SELECT o.state FROM email_outbox o WHERE o.invitation_id=i.id ORDER BY o.created_at DESC LIMIT 1) AS mail_status FROM invitation i WHERE i.used_at IS NULL AND i.expires_at>now() ORDER BY i.expires_at DESC")
+ db.query('SELECT u.id,u.name,u.email,u."createdAt" AS created_at,(a.user_id IS NOT NULL) AS is_admin,(d.user_id IS NOT NULL) AS disabled,coalesce(s.enabled,false) AS newsletter_enabled FROM "user" u LEFT JOIN app_admin a ON a.user_id=u.id LEFT JOIN disabled_account d ON d.user_id=u.id LEFT JOIN email_subscription s ON s.user_id=u.id ORDER BY u."createdAt"'),
+ db.query("SELECT i.id,i.email,i.expires_at,(SELECT o.state FROM email_outbox o WHERE o.invitation_id=i.id ORDER BY o.created_at DESC LIMIT 1) AS mail_status FROM invitation i WHERE i.requested_at IS NULL AND i.used_at IS NULL AND i.expires_at>now() ORDER BY i.expires_at DESC")
  ]);
  return {users:users.rows,invitations:invitations.rows};
 }
@@ -39,7 +40,7 @@ export async function adminAction(actorId:string,raw:unknown){
  const saved=await client.query("INSERT INTO invitation(id,email,token_hash,expires_at) VALUES($1,$2,$3,now()+interval '7 days') RETURNING expires_at",[id,email,createHash("sha256").update(token).digest("hex")]);
  const url=(process.env.BETTER_AUTH_URL??"http://localhost:3000")+"/?invite="+token+"&email="+encodeURIComponent(email);
  if(mailConfigured()){
- const content=invitationContent(url);
+ const content=await invitationForUrl(url,client);
  await enqueueMail({to:email,subject:content.subject,...emailTemplate(content)},{kind:"invite",invitationId:id},client);
  }
  result={id,email,expiresAt:saved.rows[0].expires_at,url,delivery:mailConfigured()?"queued":"not_configured"};
@@ -51,6 +52,7 @@ export async function adminAction(actorId:string,raw:unknown){
  target=input.userId;
  if(!(await client.query('SELECT id FROM "user" WHERE id=$1 FOR UPDATE',[target])).rowCount)throw new HttpError(404,"Brukeren finnes ikke");
  await emailPreference(target,client);
+ if(input.enabled)throw new HttpError(403,"Bare brukeren kan melde seg på.");
  await client.query("UPDATE email_subscription SET enabled=$2,updated_at=now() WHERE user_id=$1",[target,input.enabled]);
  result={ok:true,newsletter_enabled:input.enabled};
  }else{

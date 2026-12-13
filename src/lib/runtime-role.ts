@@ -14,7 +14,9 @@ export async function configureRuntimeRole(client:PoolClient,password=process.en
  await client.query("REVOKE ALL ON SCHEMA public FROM penge_runtime");
  await client.query("GRANT USAGE ON SCHEMA public TO penge_runtime");
  await client.query("REVOKE ALL ON ALL TABLES IN SCHEMA public FROM penge_runtime");
- await client.query('GRANT SELECT,INSERT,UPDATE,DELETE ON TABLE "user",session,account,verification,"rateLimit",invitation,budget_record,occurrence,reconciliation,preference,disabled_account,request_limit,onboarding_state,email_subscription,email_campaign,email_outbox TO penge_runtime');
+ await client.query('GRANT SELECT,INSERT,UPDATE,DELETE ON TABLE "user",session,account,verification,"rateLimit",invitation,budget_record,occurrence,reconciliation,preference,disabled_account,request_limit,onboarding_state,email_subscription,email_campaign,email_outbox,job_application TO penge_runtime');
+ await client.query("GRANT SELECT,INSERT,UPDATE ON invitation_template TO penge_runtime");
+ await client.query("GRANT SELECT,INSERT,UPDATE(status) ON penge_feedback TO penge_runtime");
  await client.query("GRANT SELECT ON app_admin TO penge_runtime");
  // PostgreSQL row locks require UPDATE on at least one column; grant only the
  // non-authorizing timestamp, never user_id or INSERT/DELETE on role grants.

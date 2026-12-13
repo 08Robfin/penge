@@ -5,7 +5,7 @@ import {sealMail,openMail} from "../src/lib/mail-queue";
 process.env.BETTER_AUTH_SECRET??="unit-test-encryption-secret-not-production";
 test("invitation explains Penge, includes exact one-use link, privacy and provider credit",()=>{
  const url="https://penge.example/?invite=secret&email=friend%40example.test",content=invitationContent(url),r=emailTemplate(content,"https://penge.example");
- assert(r.text.includes(url));assert(r.html.includes("invite=secret&amp;email="));assert(r.html.includes("syv dager"));assert(r.html.includes("Personvern"));assert(r.html.includes("En tjeneste levert av"));assert(!r.html.includes("Meld meg av"));
+ assert(r.text.includes(url));assert(r.html.includes("invite=secret&amp;email="));assert.equal((r.html.match(/<img /g)??[]).length,2);assert(r.html.includes("penge-utseende.png"));assert(r.html.includes("Personvern"));assert(r.html.includes("En tjeneste levert av"));assert(!r.html.includes("Meld meg av"));
 });
 test("all author content is HTML-escaped while paragraphs are preserved",()=>{
  const r=emailTemplate({subject:'<script>"x"</script>',title:"<img src=x onerror=alert(1)>",body:"<script>alert(1)</script>\nNext\n\nParagraph",unsubscribeUrl:"https://penge.example/unsubscribe?a=1&b=2"});
@@ -27,4 +27,16 @@ test("newsletter Markdown supports headings, emphasis, strike-through, lists and
 test("Markdown never emits raw HTML, images, unsafe URLs or user-supplied styles",()=>{
  const r=emailTemplate({subject:"Test",title:"Test",body:'<img src="https://tracker.example/x" onerror="alert(1)">\n\n[Bad](javascript:alert(1))\n\n[Data](data:text/html,evil)\n\n![Alt](https://tracker.example/pixel)\n\n<script>alert(1)</script>'});
  assert(!r.html.includes("<img"));assert(!r.html.includes("<script"));assert(!r.html.includes('href="javascript:'));assert(!r.html.includes('href="data:'));assert(r.html.includes("&lt;img"));assert(r.html.includes("Alt"));
+});
+
+import {renderInvitation,defaultInvitationTemplate,previewInvitation} from "../src/lib/invitation-template";
+test("preview and delivery share the invitation and a single validity note",()=>{
+ const t=defaultInvitationTemplate(),preview=previewInvitation(t);
+ const mail=emailTemplate({...renderInvitation(t,"https://penge.example/#invite=secret"),invitedBy:"friend@example.test"});
+ for(const r of [preview,mail]){
+  assert.equal(r.html.split("7 dager").length,2);
+  assert.equal(r.html.split("<img ").length,3);
+  assert(r.html.includes(t.title));
+ }
+ assert(mail.html.includes("friend@example.test"));assert(!preview.html.includes("friend@example.test"));
 });

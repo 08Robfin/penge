@@ -28,6 +28,7 @@ RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
  && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY --chown=node:node LICENSE ./LICENSE
+RUN mkdir -p /app/mail-images && chown node:node /app/mail-images
 USER node
 
 FROM runtime-base AS mail-worker
