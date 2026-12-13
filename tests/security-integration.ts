@@ -19,14 +19,14 @@ await test("security hardening regressions",async t=>{
  let email="",userId="",cookie="";
  await t.test("invalid signup does not consume an invitation",async()=>{
   const i=await invite();email=i.email;
-  const invalid=await post("/api/auth/sign-up/email",{email,password:"short",name:"Audit"},{"x-penge-invite":i.token});assert.equal(invalid.status,400);
+  const invalid=await post("/api/auth/sign-up/email",{email,password:"short",name:"Audit"},{"x-penge-terms":"2026-12-13-v1","x-penge-invite":i.token});assert.equal(invalid.status,400);
   const stored=await db.query("SELECT used_at FROM invitation WHERE token_hash=$1",[createHash("sha256").update(i.token).digest("hex")]);assert.equal(stored.rows[0].used_at,null);
-  const valid=await post("/api/auth/sign-up/email",{email,password,name:"Audit"},{"x-penge-invite":i.token});assert.equal(valid.status,200);
+  const valid=await post("/api/auth/sign-up/email",{email,password,name:"Audit"},{"x-penge-terms":"2026-12-13-v1","x-penge-invite":i.token});assert.equal(valid.status,200);
   userId=(await valid.json()).user.id;cookie=valid.headers.getSetCookie().map(c=>c.split(";")[0]).join("; ");
   assert((await db.query("SELECT used_at FROM invitation WHERE token_hash=$1",[createHash("sha256").update(i.token).digest("hex")])).rows[0].used_at);
  });
  await t.test("concurrent invitation registration creates exactly one account",async()=>{
-  const i=await invite(),statuses=await Promise.all([1,2].map(async()=> (await post("/api/auth/sign-up/email",{email:i.email,password,name:"Race"},{"x-penge-invite":i.token})).status));
+  const i=await invite(),statuses=await Promise.all([1,2].map(async()=> (await post("/api/auth/sign-up/email",{email:i.email,password,name:"Race"},{"x-penge-terms":"2026-12-13-v1","x-penge-invite":i.token})).status));
   assert.equal(statuses.filter(s=>s===200).length,1);assert.equal(statuses.filter(s=>s===403).length,1);
   assert.equal((await db.query('SELECT 1 FROM "user" WHERE email=$1',[i.email])).rowCount,1);
  });

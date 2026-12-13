@@ -1,3 +1,4 @@
+import {saveLoanPlan,saveLoanPayments} from "@/lib/loan-plans";
 import { onboardingState } from "@/lib/onboarding";
 import { isAdmin } from "@/lib/admin";
 import { z } from "zod";
@@ -12,9 +13,11 @@ export async function GET(){
 export async function POST(req:Request){
  try{
  assertOrigin(req);const s=await identity();
- const input=z.object({action:z.enum(["record","occurrence","reconcile","settings","preview","replace","delete"]),payload:z.unknown(),confirmation:z.string().optional()}).strict().parse(await body(req));
+ const input=z.object({action:z.enum(["record","occurrence","reconcile","settings","preview","replace","delete","loan-plan","loan-payments"]),payload:z.unknown(),confirmation:z.string().optional()}).strict().parse(await body(req));
  await limit("budget:"+s.user.id); const id=s.user.id;
- if(["record","occurrence","reconcile","replace","delete"].includes(input.action)&&(await db.query("SELECT 1 FROM onboarding_state WHERE user_id=$1 AND completed=false",[id])).rowCount)throw new HttpError(409,"Fullfør oppsettet før du endrer budsjettet.");
+ if(["record","occurrence","reconcile","replace","delete","loan-plan","loan-payments"].includes(input.action)&&(await db.query("SELECT 1 FROM onboarding_state WHERE user_id=$1 AND completed=false",[id])).rowCount)throw new HttpError(409,"Fullfør oppsettet før du endrer budsjettet.");
+ if(input.action==="loan-plan")return Response.json(await saveLoanPlan(id,input.payload));
+ if(input.action==="loan-payments")return Response.json(await saveLoanPayments(id,input.payload));
  if(input.action==="record")return Response.json(await saveRecord(id,input.payload));
  if(input.action==="occurrence")return Response.json(await saveOccurrence(id,input.payload));
  if(input.action==="reconcile"){
@@ -39,7 +42,8 @@ export async function POST(req:Request){
  const target=z.uuid().parse(input.payload);
  if(input.confirmation!=="SLETT")throw new HttpError(400,"Sletting må bekreftes");
  if((await db.query("SELECT 1 FROM budget_record WHERE user_id=$1 AND body->>'accountId'=$2",[id,target])).rowCount)throw new HttpError(409,"Kontoen brukes av en spareavtale");
- const r=await db.query("DELETE FROM budget_record WHERE user_id=$1 AND id=$2 RETURNING id",[id,target]);
+ if((await db.query("SELECT 1 FROM budget_record WHERE user_id=$1 AND id=$2 AND body ? 'loanParentId'",[id,target])).rowCount)throw new HttpError(400,"Fjern ekstra betalinger via lånets manuelle plan.");
+ const r=await db.query("DELETE FROM budget_record WHERE user_id=$1 AND (id=$2 OR body->>'loanParentId'=$2::text) RETURNING id",[id,target]);
  if(!r.rowCount)throw new HttpError(404,"Fant ikke posten");
  await db.query("UPDATE preference SET body=body-'budgetIncomeId' WHERE user_id=$1 AND body->>'budgetIncomeId'=$2",[id,target]);
  return Response.json({ok:true});

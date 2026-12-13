@@ -12,7 +12,7 @@ async function request(path:string,data?:unknown,c?:Client,extra:Record<string,s
 async function fixture(label:string){
  const email=label+"-"+randomBytes(5).toString("hex")+"@example.test",token=randomBytes(32).toString("hex");
  await db.query("INSERT INTO invitation(id,email,token_hash,expires_at) VALUES($1,$2,$3,now()+interval '1 hour')",[randomUUID(),email,createHash("sha256").update(token).digest("hex")]);
- const {r,j}=await request("/api/auth/sign-up/email",{name:label,email,password},undefined,{"x-penge-invite":token});
+ const {r,j}=await request("/api/auth/sign-up/email",{name:label,email,password},undefined,{"x-penge-terms":"2026-12-13-v1","x-penge-invite":token});
  assert.equal(r.status,200,JSON.stringify(j));return {cookie:r.headers.getSetCookie().map(c=>c.split(";")[0]).join("; "),id:j.user.id,email} as Client;
 }
 await db.query('DELETE FROM "rateLimit"');await db.query("DELETE FROM request_limit");
@@ -37,7 +37,7 @@ await test("administrator authorization and account lifecycle",async t=>{
  });
  await t.test("invited friend can register using the generated link",async()=>{
  const token=new URL(link).searchParams.get("invite")!;
- const {r,j}=await request("/api/auth/sign-up/email",{email:newEmail,password,name:"New friend"},undefined,{"x-penge-invite":token});assert.equal(r.status,200,JSON.stringify(j));
+ const {r,j}=await request("/api/auth/sign-up/email",{email:newEmail,password,name:"New friend"},undefined,{"x-penge-terms":"2026-12-13-v1","x-penge-invite":token});assert.equal(r.status,200,JSON.stringify(j));
  invited={cookie:r.headers.getSetCookie().map(c=>c.split(";")[0]).join("; "),id:j.user.id,email:newEmail};
  assert.equal((await request("/api/admin",undefined,invited)).r.status,403);
  });

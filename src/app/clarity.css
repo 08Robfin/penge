@@ -1,0 +1,166 @@
+/* Shared rhythm and explicit controls across the budget screens. */
+.penge-beta .page-content{max-width:1160px;padding:28px 32px 48px}
+.penge-beta .page-heading{gap:20px;margin-bottom:24px;align-items:center}
+.penge-beta .page-heading h1{font-size:30px;margin:0;line-height:1.2}
+.penge-beta .heading-actions{gap:12px}
+.penge-beta .primary,.penge-beta .secondary,.penge-beta .icon-button,.penge-beta select,.penge-beta input:not([type=checkbox]):not([type=radio]){min-height:44px}
+.penge-beta .icon-button{min-width:44px}
+.penge-beta .period-switch{min-width:0;max-width:100%}
+.penge-beta .period-switch select{min-width:0}
+.penge-beta .beta-summary{grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.penge-beta .beta-balance{padding:24px;display:flex;flex-direction:column;min-width:0}
+.penge-beta .beta-balance>.eyebrow{font-size:13px;letter-spacing:.04em;margin:0 0 12px;text-transform:none}
+.penge-beta .hero-value{font-size:clamp(36px,4vw,52px);line-height:1.15;margin:0 0 24px;overflow-wrap:anywhere}
+.penge-beta .beta-balance .hero-bottom{margin-top:auto;padding-top:12px;gap:12px;align-items:center;flex-wrap:wrap}
+.penge-beta .hero-bottom>button{min-height:44px;gap:4px}
+.penge-beta .balance-help{font-size:12px;flex:1;min-width:140px}
+.penge-beta .balance-help summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px;opacity:.85}
+.penge-beta .balance-help p{font-size:13px;margin:8px 0 0;line-height:1.5}
+.penge-beta .beta-ledger{padding:8px;grid-template-rows:repeat(4,minmax(44px,1fr));border-radius:14px}
+.penge-beta .beta-ledger-row{min-height:48px;padding:8px;gap:12px}
+.penge-beta .beta-ledger-name strong{font-size:14px}
+.penge-beta .beta-ledger-value{font-size:17px;white-space:nowrap}
+.penge-beta .beta-ledger-row>.item-icon{width:32px;height:32px}
+.penge-beta .beta-ledger-row>svg{display:block;flex-shrink:0;color:var(--muted)}
+.penge-beta .section-heading{gap:12px;align-items:center;margin-bottom:16px}
+.penge-beta .section-heading h2{font-size:18px;margin:0}
+.penge-beta .beta-count{background:none;padding:0;color:var(--muted);font-size:12px;white-space:nowrap}
+.payment-filters{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:4px}
+.payment-filters button{min-height:44px;padding:8px 12px;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);font-size:13px;border-radius:0}
+.payment-filters button[aria-pressed=true]{color:var(--text);border-bottom-color:var(--green);font-weight:650}
+.penge-beta .payment-row{gap:12px;padding:16px 0}
+.penge-beta .payment-edit{padding:8px 10px;min-height:44px;gap:2px}
+.penge-beta .payment-pay{white-space:nowrap;min-height:44px}
+.penge-beta .payment-status{font-size:11px}
+.penge-beta .payment-title strong{font-size:14px;overflow-wrap:anywhere}
+.penge-beta .payment-title small{font-size:12px;line-height:1.5}
+.penge-beta .quiet-empty{color:var(--muted);font-size:14px;padding:20px 0;margin:0}
+.penge-beta .list-expand{margin-top:12px}
+.penge-beta .account-edit-hint{display:flex;align-items:center;gap:4px;color:var(--green);font-size:13px;margin-top:16px;min-height:28px}
+.penge-beta .beta-account-actions{margin-top:16px;padding-top:16px;justify-content:flex-end}
+.penge-beta .settings-section>summary{cursor:pointer;font-size:17px;font-weight:600;min-height:44px;align-content:center}
+.penge-beta .settings-section[open]>summary{margin-bottom:16px}
+.penge-beta .settings-grid{align-items:start}
+.penge-beta .auth-page{display:flex;justify-content:center;align-items:center;min-height:100svh;padding:32px 20px;background:var(--bg)}
+.penge-beta .auth-form{width:100%;max-width:420px;padding:24px 0}
+.penge-beta .auth-form .mobile-brand{display:block;margin-bottom:32px}
+.penge-beta .auth-form h1{font-size:28px;margin-bottom:24px}
+.penge-beta .auth-form .auth-footer{margin-top:24px}
+@media(max-width:720px){
+ .penge-beta .page-content{padding:20px 16px calc(112px + env(safe-area-inset-bottom))}
+ .penge-beta .topbar{padding-left:16px;padding-right:16px}
+ .penge-beta .page-heading{display:flex;flex-direction:column;align-items:stretch;gap:16px;margin-bottom:20px}
+ .penge-beta .page-heading h1{font-size:26px}
+ .penge-beta .heading-actions{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+ .penge-beta .period-switch{flex:1;min-width:0;width:auto}
+ .penge-beta .period-switch select{width:100%;font-size:12px;padding-left:0;padding-right:0}
+ .penge-beta .period-switch .icon-button{min-width:32px;width:32px}
+ .penge-beta .heading-actions>.primary{padding:10px 12px}
+ .penge-beta .beta-summary{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:16px}
+ .penge-beta .beta-balance{padding:20px}
+ .penge-beta .hero-value{font-size:44px;margin-bottom:16px}
+ .penge-beta .beta-ledger-row{min-height:52px}
+ .penge-beta .payment-row{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:4px 10px}
+ .penge-beta .payment-row>.item-icon{grid-column:1;grid-row:1/3;width:32px;height:32px}
+ .penge-beta .payment-title{grid-column:2;grid-row:1;min-width:0}
+ .penge-beta .payment-amount{grid-column:3;grid-row:1;font-size:14px;white-space:nowrap}
+ .penge-beta .payment-status{grid-column:2;grid-row:2;justify-self:start;margin:0;background:none;padding:0}
+ .penge-beta .payment-actions{grid-column:2/4;grid-row:3;display:flex;justify-content:flex-end;margin:8px 0 0;gap:8px}
+ .penge-beta .payment-actions button{font-size:12px}
+ .penge-beta .record-actions{flex-wrap:wrap;gap:8px}
+ .penge-beta .record-amount{font-size:16px}
+ .penge-beta .field input,.penge-beta .field select,.penge-beta .field textarea{font-size:16px}
+ .penge-beta .auth-page{padding:24px}
+}
+@media(max-width:360px){.penge-beta .heading-actions>.primary{width:100%}.penge-beta .hero-value{font-size:38px}}
+@media(prefers-reduced-motion:reduce){.penge-beta *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+.penge-beta .beta-balance{min-height:0}
+.penge-beta .beta-balance>.eyebrow{color:#dcebdd}
+.penge-beta .heading-actions{margin-top:0}
+.penge-beta .beta-balance .hero-value{margin-top:0}
+.penge-beta .beta-balance .balance-help p{margin:8px 0 0}
+.penge-beta .beta-balance .hero-bottom{justify-content:flex-end}
+.penge-beta .usage-help{padding:0;margin-bottom:16px;border:0}
+.penge-beta .usage-help>summary,.penge-beta .help-card>summary{min-height:44px;cursor:pointer;align-content:center;font-size:13px;color:var(--muted)}
+@media(max-width:720px){.penge-beta .beta-balance{padding:20px}.penge-beta .beta-balance .hero-value{margin-bottom:12px}.penge-beta .beta-balance .hero-bottom{padding-top:0;border:0}}
+/* The balance sizes to its contents, never to a neighbouring card. */
+.penge-beta .beta-summary{grid-template-columns:minmax(0,1fr)}
+.penge-beta .beta-balance{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:20px 24px}
+.penge-beta .beta-balance>.eyebrow{grid-column:1/-1;margin:0}
+.penge-beta .beta-balance .hero-value{grid-column:1;grid-row:2;margin:0;font-size:40px}
+.penge-beta .beta-balance .hero-bottom{grid-column:2;grid-row:2;margin:0;padding:0;border:0;align-self:center}
+@media(min-width:721px){
+ .penge-beta .beta-ledger{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto}
+ .penge-beta .beta-ledger-row{display:grid;grid-template-columns:32px minmax(0,1fr) 16px;gap:8px;align-content:center;padding:12px}
+ .penge-beta .beta-ledger-row+.beta-ledger-row:before{top:8px;bottom:8px;left:0;right:auto;width:1px;height:auto}
+ .penge-beta .beta-ledger-value{grid-row:2;grid-column:1/4;font-size:20px}
+ .penge-beta .beta-ledger-row>svg{grid-column:3;grid-row:1}
+ .penge-beta .beta-carry{grid-column:1/-1}
+}
+@media(max-width:720px){
+ .penge-beta .beta-balance{padding:16px 20px;gap:4px 12px}
+ .penge-beta .beta-balance .hero-value{font-size:38px;line-height:1.2}
+ .penge-beta .page-content{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+ .penge-beta .topbar{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+ .penge-beta .mobile-dock{left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right))}
+ .penge-beta .modal{scroll-padding-bottom:24px;scroll-padding-top:24px}
+ .penge-beta input:not([type=checkbox]):not([type=radio]),.penge-beta textarea,.penge-beta select:not(#pay-period){font-size:16px}
+}
+html{scroll-padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+@media(max-width:720px){
+ .penge-beta .page-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 12px;align-items:center}
+ .penge-beta .heading-actions{display:contents}
+ .penge-beta .heading-actions>.primary{grid-column:2;grid-row:1;width:auto}
+ .penge-beta .period-switch{grid-column:1/-1;grid-row:2;width:100%;display:flex}
+ .penge-beta .period-switch select{font-size:16px;flex:1;min-width:0;max-width:none}
+ .penge-beta .period-switch .icon-button{width:44px;min-width:44px}
+}
+@media(max-width:720px){.penge-beta .mobile-dock .bottom-nav button{font-size:11px}.penge-beta .mobile-more-trigger{font-size:11px}}
+/* Weight communicates hierarchy without making every row an emphasis. */
+.penge-beta{font-weight:400}
+.penge-beta .page-heading h1,.penge-beta .auth-form h1{font-weight:550}
+.penge-beta h2,.penge-beta h3,.penge-beta .section-heading h2,.penge-beta .settings-section>summary{font-weight:500}
+.penge-beta .beta-ledger-name strong,.penge-beta .beta-ledger-value,.penge-beta .payment-title strong,.penge-beta .payment-amount,.penge-beta .record-title strong,.penge-beta .record-amount,.penge-beta .account-value{font-weight:500}
+.penge-beta .beta-balance .hero-value{font-weight:450}
+.penge-beta .primary,.penge-beta .secondary,.penge-beta .text-button,.penge-beta .record-edit-button,.penge-beta .amount-link,.penge-beta .field>span,.penge-beta .nav-item,.penge-beta .mobile-dock button{font-weight:450}
+.penge-beta .payment-filters button[aria-pressed=true],.penge-beta .nav-item.active{font-weight:500}
+.penge-beta .beta-balance>.eyebrow{font-weight:400}
+.penge-beta .check-label{display:flex;align-items:center;gap:12px;min-height:44px;flex-wrap:nowrap}
+.penge-beta .check-label input[type=checkbox]{width:20px;height:20px;min-height:20px;margin:0;flex:0 0 20px;padding:0}
+.penge-beta .email-opt-in{margin:8px 0;font-size:14px}
+.penge-beta .email-opt-in+p{font-size:12px;margin:8px 0 0}
+/* Size record rows by their card, including the 600–720px breakpoint gap. */
+.penge-beta .record-group{container-type:inline-size}
+@container(max-width:640px){
+ .penge-beta .record-row.record-with-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px 12px}
+ .penge-beta .record-main{grid-column:1;grid-row:1;display:flex;min-width:0;width:100%;min-height:44px;gap:10px;align-items:start}
+ .penge-beta .record-main>.item-icon{width:32px;height:32px;margin-top:2px}
+ .penge-beta .record-title{min-width:0;flex:1}
+ .penge-beta .record-title strong,.penge-beta .record-title small{overflow-wrap:break-word;word-break:normal}
+ .penge-beta .record-actions{display:contents;margin:0;width:auto}
+ .penge-beta .record-actions>.record-amount{grid-column:2;grid-row:1;align-self:start;padding-top:4px;white-space:nowrap}
+ .penge-beta .record-actions>.amount-link{grid-column:1;grid-row:2;justify-self:start;margin-left:42px;min-height:44px}
+ .penge-beta .record-actions>.record-edit-button{grid-column:2;grid-row:2;justify-self:end;min-height:44px}
+}
+/* Installed iPhone: keep header controls below the system's status area. */
+@media(max-width:720px) and (display-mode:standalone){
+ .penge-beta .topbar{position:fixed;inset:0 0 auto;z-index:25;height:calc(64px + env(safe-area-inset-top,0px));min-height:0;padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:8px;background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;isolation:isolate}
+ .penge-beta .main{padding-top:calc(64px + env(safe-area-inset-top,0px))}
+ .penge-beta .topbar::before{content:"";position:absolute;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);pointer-events:none}
+ html{scroll-padding-top:calc(80px + env(safe-area-inset-top,0px))}
+}
+/* One aligned balance control, rather than a floating text link. */
+.penge-beta button.beta-balance{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:20px;width:100%;min-height:0;border:0;padding:20px 24px;text-align:left;color:#fff;font-weight:400}
+.penge-beta .beta-balance .balance-copy{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.penge-beta .beta-balance .balance-copy>.eyebrow{color:#dcebdd;font-size:13px;font-weight:400;letter-spacing:0;text-transform:none;margin:0;line-height:1.5}
+.penge-beta .beta-balance .hero-value{display:block;font-size:40px;line-height:1.2;font-weight:450;letter-spacing:-.035em;margin:0}
+.penge-beta .balance-chevron{flex-shrink:0;color:#dcebdd}
+@media(max-width:720px){.penge-beta button.beta-balance{padding:16px 20px;gap:16px}.penge-beta .beta-balance .hero-value{font-size:38px}}
+@media(hover:hover) and (pointer:fine){.penge-beta button.beta-balance:hover{background:#234b34}.penge-beta button.beta-balance.negative:hover{background:#66352e}}
+/* The balance uses the same icon / label / amount / chevron row as allocation totals. */
+.penge-beta button.beta-balance{padding:16px;gap:12px;min-height:64px;border-radius:14px}
+.penge-beta .beta-balance .balance-icon{width:32px;height:32px;flex:0 0 32px;background:#ffffff14;color:#dcebdd;border:0;border-radius:8px}
+.penge-beta .balance-label{flex:1;min-width:0;font-size:14px;font-weight:500;line-height:1.5}
+.penge-beta .beta-balance .hero-value{font-size:17px;font-weight:500;line-height:1.5;letter-spacing:0;white-space:nowrap;overflow-wrap:normal}
+.penge-beta button.beta-balance{border:1px solid #ffffff14;padding:15px 16px}
+.penge-beta .beta-balance .hero-value{letter-spacing:-.04em}

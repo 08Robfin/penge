@@ -14,12 +14,18 @@ Configure SPF, DKIM and DMARC with the provider. Never add a second SPF record a
 
 ## Newsletters
 
-Save and preview a draft, optionally send a self-test, then confirm sending. Markdown supports headings, bold, italic, strikethrough, lists, quotes, code, tables and safe links. A token allowlist emits fixed email-safe styles; raw HTML is escaped, images become alt text and unsafe protocols are rejected. A text fallback is included.
+Save and preview a draft, optionally send a self-test, then confirm sending. Markdown supports headings, bold, italic, strikethrough, lists, quotes, code, tables and safe links. A token allowlist emits fixed email-safe styles; raw HTML is escaped, only the two packaged images and same-origin email library uploads are permitted and unsafe protocols are rejected. A text fallback is included.
 
-Messages include privacy/operator credit and unsubscribe links, without a tracking pixel. Disable provider click/open tracking where possible. Membership currently defaults on and stored opt-outs persist. Users manage it in Settings; admins can also change membership.
+Messages include privacy/operator credit and unsubscribe links, without a tracking pixel. Disable provider click/open tracking where possible. Membership defaults off. Only the account holder can subscribe. Administrators can unsubscribe accounts.
 
 GET unsubscribe never changes preferences. POST is an intentionally unauthenticated bearer action affecting only the linked subscription. Operators are responsible for consent, sender identification, unsubscribe and privacy obligations. Current default membership is not a legal compliance claim.
 
 ## Sensitive data
 
 Keep recipients, encrypted queue payloads, provider keys and token URLs out of logs/issues. Queue history expires after 30 days; failed payloads remain encrypted until then. Protect database and auth secret in recovery planning. Reset request responses do not reveal account existence or provider availability; delivery happens asynchronously.
+
+## Registration and referrals
+
+A confirmation link lasts 30 minutes. Friend invitations last seven days. The two flows share the encrypted queue, but only invitations use the administrator template. The sender address is included on friend invitations. Do not enable link tracking. The confirmation fragment must reach the browser intact. The mail image library is public by URL, so upload only assets cleared for publication.
+
+Requests are limited per address and globally. The combined limit is 60 issued links in a rolling day, with up to three friend invitations per sender. Apply additional reverse proxy limits appropriate to your installation. Previously issued links remain valid until used, revoked or expired.

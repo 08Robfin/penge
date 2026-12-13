@@ -39,3 +39,7 @@ next-env.d.ts
 *.sql
 !migrations/*.sql
 penge-export*.json
+
+/mail-images/
+/profile-photos/
+._*

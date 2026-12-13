@@ -8,7 +8,7 @@ export async function emailPreference(userId:string,client:Pool|PoolClient=db){
 
 export async function ensureDefaultSubscriptions(client:Pool|PoolClient=db){
  await client.query(`INSERT INTO email_subscription(user_id,enabled,token)
- SELECT u.id,true,rtrim(translate(encode(decode(replace(gen_random_uuid()::text||gen_random_uuid()::text,'-',''),'hex'),'base64'),'+/','-_'),'=')
+ SELECT u.id,false,rtrim(translate(encode(decode(replace(gen_random_uuid()::text||gen_random_uuid()::text,'-',''),'hex'),'base64'),'+/','-_'),'=')
  FROM "user" u WHERE NOT EXISTS(SELECT 1 FROM email_subscription s WHERE s.user_id=u.id)
  ON CONFLICT(user_id) DO NOTHING`);
 }

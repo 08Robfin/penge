@@ -27,3 +27,7 @@ Never test restore against the live database or its original volume.
 5. Remove only the named disposable resources after verification.
 
 A real cutover requires owner approval, retaining the old volume, accounting for changes since backup and reapplying subsequent deletion requests. Sessions/password hashes/encrypted email are private recovery data too. The older restore-test helper is limited to synthetic penge-test-db fixtures, not live recovery.
+
+## Media in 1.1
+
+The database dump excludes the Compose media volume. Back up that volume separately using encrypted storage. It includes private profile photos as well as publicly served newsletter images. Restore files with their original ownership. Never serve the whole volume as a static directory.

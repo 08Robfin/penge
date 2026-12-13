@@ -1,3 +1,4 @@
+import {trustedMailImage} from "./mail-image-url";
 import {Lexer,type Token,type Tokens} from "marked";
 export const escapeEmailHtml=(s:string)=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]!));
 const paragraph='margin:0 0 18px;color:#526057;font-size:16px;line-height:1.7;overflow-wrap:anywhere';
@@ -15,7 +16,7 @@ export function renderEmailMarkdown(source:string,base:string){
     case "em":return "<em>"+inline(t.tokens,depth+1)+"</em>";
     case "del":return "<del>"+inline(t.tokens,depth+1)+"</del>";
     case "link":{const label=inline(t.tokens,depth+1),href=safeLink(t.href,base);return href?'<a href="'+e(href)+'" style="color:#285f43;text-decoration:underline">'+label+"</a>":label;}
-    case "image":return e(t.text);
+    case "image":{const src=trustedMailImage(t.href,base);return src?'<img src="'+e(src)+'" alt="'+e((t.text||"Nyheter fra Penge").slice(0,300))+'" width="536" style="display:block;width:100%;max-width:100%;height:auto;margin:18px 0;border-radius:10px;border:0">':e(t.text);}
     case "codespan":return '<code style="font-family:monospace;background:#edf4ee;padding:2px 4px;border-radius:4px">'+e(t.text)+"</code>";
     case "br":return "<br>";
     case "text":return t.tokens?inline(t.tokens,depth+1):e(t.text);

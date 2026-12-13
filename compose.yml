@@ -60,7 +60,11 @@ services:
       args:
         NEXT_PUBLIC_SERVICE_PROVIDER_NAME: ${NEXT_PUBLIC_SERVICE_PROVIDER_NAME:-Penge}
         NEXT_PUBLIC_SERVICE_PROVIDER_URL: ${NEXT_PUBLIC_SERVICE_PROVIDER_URL:-}
-    environment: *app-env
+    environment:
+      <<: *app-env
+      PUBLIC_REGISTRATION: ${PUBLIC_REGISTRATION:-false}
+      SERVICE_CONTACT: ${SERVICE_CONTACT:-}
+    volumes: [media:/app/mail-images]
     ports: ["${HOST_BIND:-127.0.0.1}:${HOST_PORT:-3000}:3000"]
     depends_on:
       db: {condition: service_healthy}
@@ -114,3 +118,4 @@ networks:
   mail: {}
 volumes:
   database: {}
+  media: {}

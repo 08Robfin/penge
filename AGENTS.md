@@ -3,7 +3,7 @@
 - Penge is public and MIT-licensed. Preserve applicable copyright/license notices. Do not change license or visibility without explicit owner authorization.
 - Never print, commit or upload credentials, private configuration, database dumps, real user data, recovery keys, token URLs or generated build directories.
 - Preserve existing accounts and budgets. Read operator-provided private deployment notes before changing a running installation; never publish those notes.
-- This is the released 1.0 snapshot. Make ordinary owner-requested app changes directly on their server; do not copy, commit or push them to GitHub unless the owner explicitly requests a new published version. No automatic synchronization or dependency-update PRs.
+- This is the released 1.1 snapshot. Make ordinary owner-requested app changes directly on their server; do not copy, commit or push them to GitHub unless the owner explicitly requests a new published version. No automatic synchronization or dependency-update PRs.
 - Only when publishing an explicitly requested release: use source branches/pull requests, targeted staging, secret scans and relevant validation before push. Ordinary server changes need proportionate testing, not the entire release workflow.
 - Use Node 24. The pre-push hook can validate a clean committed snapshot in Docker when the host runtime differs.
 - Tests use synthetic data, independent credentials, fake email and explicitly disposable penge_test databases. Never mount production configuration/data in test containers.

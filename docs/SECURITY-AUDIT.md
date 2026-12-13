@@ -1,4 +1,4 @@
-# Testing and limitations — Penge 1.0
+# Testing and limitations — Penge 1.1
 
 Penge is a hobby project. Testing has been limited to internal reviews, automated checks and a few installation/use checks. It has **not** had a professional security audit or an independent penetration test. It may contain serious bugs or vulnerabilities. We do not guarantee security, correctness, availability or suitability for your data. Use it at your own risk; see the MIT license.
 
@@ -14,12 +14,12 @@ These checks can miss vulnerabilities, compromised dependencies, deployment mist
 - Infrastructure administrators can access stored data. The app is not a bank or financial service.
 - Rate limits do not protect against large-scale denial of service.
 - Email-provider acceptance does not prove delivery. Bounce/complaint webhooks and automatic suppression are not implemented; ambiguous SMTP retries may duplicate messages.
-- Newsletters default on. Operators must decide whether their consent/privacy arrangements are appropriate.
+- Newsletters require explicit opt-in. Operators must decide whether their consent/privacy arrangements are appropriate.
 - Automated browser checks do not replace testing on real devices.
 - Installation-specific HTTPS, credentials, privacy notices and recoverable backups are the operator's responsibility. An existing VM/NAS backup system is separate from the optional app backup scripts.
 
 ## Release scope
 
-GitHub contains the released 1.0 snapshot. The author's server may change separately; there is no promise of ongoing updates or support. No production credentials or database are distributed with the source.
+GitHub contains the released 1.1 snapshot. The author's server may change separately; there is no promise of ongoing updates or support. No production credentials or database are distributed with the source.
 
 If you find a vulnerability, you can contact the owner through [GitHub's private reporting form](https://github.com/08Robfin/penge/security/advisories/new). Do not post real credentials or user data publicly.

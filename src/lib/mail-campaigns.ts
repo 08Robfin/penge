@@ -1,8 +1,9 @@
+import {invitationForUrl} from "./invitation-template";
 import {z} from "zod";
 import {randomUUID} from "node:crypto";
 import {db} from "./db";
 import {HttpError} from "./store";
-import {emailTemplate,invitationContent} from "./email-templates";
+import {emailTemplate} from "./email-templates";
 import {emailPreference,ensureDefaultSubscriptions} from "./mail-preferences";
 import {enqueueMail} from "./mail-queue";
 import {mailConfigured} from "./mail-transport";
@@ -25,7 +26,7 @@ export async function mailAdminSnapshot(){
  db.query('SELECT count(*)::int AS count FROM email_subscription s JOIN "user" u ON u.id=s.user_id WHERE s.enabled AND NOT EXISTS(SELECT 1 FROM disabled_account d WHERE d.user_id=s.user_id)'),
  db.query("SELECT state,count(*)::int AS count FROM email_outbox GROUP BY state")
  ]);
- return {configured:mailConfigured(),from:process.env.MAIL_FROM??"",campaigns:campaigns.rows,subscribers:subscribers.rows[0].count,queue:queue.rows,invitationPreview:emailTemplate(invitationContent((process.env.BETTER_AUTH_URL??"http://localhost:3000")+"/?invite=preview"))};
+ return {configured:mailConfigured(),from:process.env.MAIL_FROM??"",campaigns:campaigns.rows,subscribers:subscribers.rows[0].count,queue:queue.rows,invitationPreview:emailTemplate(await invitationForUrl((process.env.BETTER_AUTH_URL??"http://localhost:3000")+"/?invite=preview"))};
 }
 export async function campaignAction(actorId:string,raw:unknown){
  const input=inputSchema.parse(raw),base=process.env.BETTER_AUTH_URL??"http://localhost:3000";
