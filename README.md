@@ -3,6 +3,8 @@
 
   <h1>Penge<span>.</span></h1>
 
+> This GitHub repository is no longer being updated. Penge is still actively developed and maintained at [penge.robfin.no](https://penge.robfin.no).
+
   <p><strong>A calmer plan for every paycheck.</strong></p>
   <p>Version 1.0 · Released 28 October 2026 · MIT</p>
   <p>Know what your income needs to cover — and what you have left.</p>
@@ -130,7 +132,7 @@ Before inviting real users, configure HTTPS, a suitable privacy notice and encry
 
 ## Version 1.0
 
-This repository is the released **1.0 source snapshot**. The author's running server may change independently. Day-to-day server changes are not automatically synchronized here, and no further releases or maintenance are promised. A future version, such as 1.1, will be published only if the owner chooses to do so.
+This repository contains the **1.0 source snapshot** released on 28 October 2026. Changes to the live version at [penge.robfin.no](https://penge.robfin.no) are no longer published here.
 
 GitHub does not deploy to the server and holds no production credentials. Scheduled dependency-update pull requests are disabled. Anyone may use or modify this version under MIT.
 
